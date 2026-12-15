@@ -17,7 +17,7 @@
   .copy { max-width: 640px; margin: 0 auto 20px; font-size: 18px; }
   .mirror { transform: scaleX(-1); }
   #time { position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 6px; background: #c81e1e; font-variant-numeric: tabular-nums; }
-  #which { position: absolute; left: 8px; bottom: 6px; padding: 1px 5px; border-radius: 4px; background: #000; color: #bbb; font-size: 11px; }
+  #which { position: absolute; left: 8px; bottom: 6px; padding: 1px 5px; border-radius: 4px; background: #000; color: #bbb; font-size: 8px; }
   .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
   button, .pick { min-height: 48px; padding: 11px 22px; border: 0; border-radius: 24px; background: #34373c; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
   .main { background: #d92626; }
@@ -88,10 +88,9 @@ async function openCamera() {
     video.classList.toggle('mirror', facing === 'user');
     document.body.classList.add('on');
     await video.play();
-    // Ask the browser which camera it really opened; computers often only give a name
+    // Note which camera really opened (shown after recording); computers often only give a name
     const track = stream.getVideoTracks()[0], mode = track.getSettings().facingMode;
     $('which').textContent = mode === 'user' ? 'Front camera' : mode === 'environment' ? 'Back camera' : track.label || 'Camera';
-    $('which').hidden = false;
     show('record', 'flip');
     say('Ready.');
   } catch (e) {
@@ -139,6 +138,7 @@ function review(b) {
   video.classList.remove('mirror');
   video.src = url + '#t=0.001'; // makes iPhones draw the first frame
   video.muted = false;
+  $('which').hidden = !$('which').textContent;
   show('save', 'again');
   say('Tap the small video to play it, then save it or record again.');
 }
@@ -174,7 +174,7 @@ video.onclick = () => {
   if (video.paused) video.play().catch(e => say('Could not play the video: ' + e.message));
   else video.pause();
 };
-$('file').onchange = e => { if (e.target.files[0]) review(e.target.files[0]); e.target.value = ''; };
+$('file').onchange = e => { if (e.target.files[0]) { $('which').textContent = ''; review(e.target.files[0]); } e.target.value = ''; };
 </script>
 </body>
 </html>
