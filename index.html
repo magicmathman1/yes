@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video recorder</title>
+<style>
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center;
+    justify-content: flex-end; gap: 12px; padding: 16px 16px 28px; background: #000; color: #f2f2f2; font: 16px/1.5 system-ui, sans-serif; }
+  /* Layers, back to front: camera video, black overlay, custom UI, temporary buttons */
+  .stage { position: fixed; inset: 0; }
+  video { display: block; width: 100%; height: 100%; object-fit: cover; background: #000; }
+  #overlay { position: absolute; inset: 0; background: #000; }
+  #ui { position: absolute; inset: 60px 0 150px; padding: 0 20px; overflow-y: auto; }
+  #ui p { max-width: 640px; margin: 0 auto; font-size: 18px; }
+  .row, #msg { position: relative; z-index: 1; }
+  /* During playback the overlay lifts so the clip can be seen */
+  .review #overlay, .review #ui { display: none; }
+  .review video { height: calc(100% - 150px); object-fit: contain; }
+  .mirror { transform: scaleX(-1); }
+  #time { position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 6px; background: #c81e1e; font-variant-numeric: tabular-nums; }
+  .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  button, .pick { min-height: 48px; padding: 11px 22px; border: 0; border-radius: 24px; background: #34373c; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  .main { background: #d92626; }
+  button:focus-visible, .pick:focus-within { outline: 3px solid #fff; outline-offset: 2px; }
+  #msg { margin: 0; max-width: 560px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <video id="video" playsinline muted></video>
+  <div id="overlay"></div>
+  <div id="ui"><!-- custom camera UI goes here -->
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+  </div>
+  <span id="time" hidden>0:00</span>
+</div>
+<div class="row">
+  <button id="start" class="main">Turn on camera</button>
+  <button id="record" class="main" hidden>Record</button>
+  <button id="flip" hidden>Flip camera</button>
+  <button id="stop" class="main" hidden>Stop</button>
+  <button id="save" class="main" hidden>Save video</button>
+  <button id="again" hidden>Record again</button>
