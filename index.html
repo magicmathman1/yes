@@ -8,16 +8,15 @@
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
   body { margin: 0; min-height: 100vh; min-height: 100dvh; background: #000; color: #f2f2f2; font: 16px/1.5 system-ui, sans-serif; }
-  /* Layers, back to front: black overlay, custom UI, small corner video */
+  /* Layers, back to front: black overlay, custom UI, small corner video (finished clip only) */
   .stage { position: fixed; inset: 0; }
-  video { display: none; position: absolute; z-index: 1; top: 12px; right: 12px; width: 120px; max-height: 214px; border: 1px solid #555; border-radius: 10px; background: #000; cursor: pointer; }
-  .on video { display: block; }
+  video { display: none; position: absolute; z-index: 1; top: 12px; right: 12px; width: 80px; max-height: 142px; border: 1px solid #555; border-radius: 10px; background: #000; cursor: pointer; }
+  .done video { display: block; }
   #overlay { position: absolute; inset: 0; background: #000; }
   #ui { position: absolute; inset: 0; padding: 60px 20px 40px; overflow-y: auto; }
   .copy { max-width: 640px; margin: 0 auto 20px; font-size: 18px; }
-  .mirror { transform: scaleX(-1); }
   #time { position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 6px; background: #c81e1e; font-variant-numeric: tabular-nums; }
-  #which { position: absolute; left: 8px; bottom: 6px; padding: 1px 5px; border-radius: 4px; background: #000; color: #bbb; font-size: 8px; }
+  #which { position: absolute; left: 8px; bottom: 6px; padding: 1px 5px; border-radius: 4px; background: #000; color: #bbb; font-size: 11px; }
   .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
   button, .pick { min-height: 48px; padding: 11px 22px; border: 0; border-radius: 24px; background: #34373c; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
   .main { background: #d92626; }
@@ -27,7 +26,7 @@
 </head>
 <body>
 <div class="stage">
-  <video id="video" playsinline muted></video>
+  <video id="video" playsinline></video>
   <div id="overlay"></div>
   <div id="ui"><!-- custom camera UI goes here -->
     <p class="copy">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
@@ -73,6 +72,10 @@ async function openCamera() {
   closeCamera();
   if (url) URL.revokeObjectURL(url);
   url = blob = null;
+  document.body.classList.remove('done');
+  video.pause();
+  video.removeAttribute('src');
+  video.load();
   show('start');
   $('msg').scrollIntoView({ block: 'center' });
   show();
@@ -82,20 +85,14 @@ async function openCamera() {
     stream = await navigator.mediaDevices.getUserMedia({
       video: { facingMode: facing, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: true
     });
-    video.muted = true;
-    video.removeAttribute('src');
-    video.srcObject = stream;
-    video.classList.toggle('mirror', facing === 'user');
-    document.body.classList.add('on');
-    await video.play();
-    // Note which camera really opened (shown after recording); computers often only give a name
+    // The live view is never shown. The label says which camera opened; computers often only give a name
     const track = stream.getVideoTracks()[0], mode = track.getSettings().facingMode;
     $('which').textContent = mode === 'user' ? 'Front camera' : mode === 'environment' ? 'Back camera' : track.label || 'Camera';
+    $('which').hidden = false;
     show('record', 'flip');
     say('Ready.');
   } catch (e) {
     closeCamera();
-    document.body.classList.remove('on');
     show('start', 'pick');
     say(e.name === 'NotAllowedError' ? 'Camera or microphone access was blocked. Allow it in your browser settings, then try again.'
       : e.name === 'NotFoundError' ? 'No camera and microphone were found.'
@@ -133,12 +130,8 @@ function review(b) {
   if (url) URL.revokeObjectURL(url);
   blob = b;
   url = URL.createObjectURL(b);
-  document.body.classList.add('on');
-  video.srcObject = null;
-  video.classList.remove('mirror');
+  document.body.classList.add('done');
   video.src = url + '#t=0.001'; // makes iPhones draw the first frame
-  video.muted = false;
-  $('which').hidden = !$('which').textContent;
   show('save', 'again');
   say('Tap the small video to play it, then save it or record again.');
 }
@@ -174,7 +167,7 @@ video.onclick = () => {
   if (video.paused) video.play().catch(e => say('Could not play the video: ' + e.message));
   else video.pause();
 };
-$('file').onchange = e => { if (e.target.files[0]) { $('which').textContent = ''; review(e.target.files[0]); } e.target.value = ''; };
+$('file').onchange = e => { if (e.target.files[0]) review(e.target.files[0]); e.target.value = ''; };
 </script>
 </body>
 </html>
