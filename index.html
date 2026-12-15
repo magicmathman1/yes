@@ -7,17 +7,16 @@
 <style>
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
-  body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center;
-    justify-content: flex-end; gap: 12px; padding: 16px 16px 28px; background: #000; color: #f2f2f2; font: 16px/1.5 system-ui, sans-serif; }
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; background: #000; color: #f2f2f2; font: 16px/1.5 system-ui, sans-serif; }
   /* Layers, back to front: camera video, black overlay, custom UI, temporary buttons */
   .stage { position: fixed; inset: 0; }
   video { display: block; width: 100%; height: 100%; object-fit: cover; background: #000; }
   #overlay { position: absolute; inset: 0; background: #000; }
-  #ui { position: absolute; inset: 60px 0 150px; padding: 0 20px; overflow-y: auto; }
-  #ui p { max-width: 640px; margin: 0 auto; font-size: 18px; }
-  .row, #msg { position: relative; z-index: 1; }
+  #ui { position: absolute; inset: 0; padding: 60px 20px 40px; overflow-y: auto; }
+  .copy { max-width: 640px; margin: 0 auto 20px; font-size: 18px; }
   /* During playback the overlay lifts so the clip can be seen */
-  .review #overlay, .review #ui { display: none; }
+  .review #overlay, .review .copy { display: none; }
+  .review #ui { inset: auto 0 0; height: 150px; padding: 12px 16px; }
   .review video { height: calc(100% - 150px); object-fit: contain; }
   .mirror { transform: scaleX(-1); }
   #time { position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 6px; background: #c81e1e; font-variant-numeric: tabular-nums; }
@@ -25,7 +24,7 @@
   button, .pick { min-height: 48px; padding: 11px 22px; border: 0; border-radius: 24px; background: #34373c; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
   .main { background: #d92626; }
   button:focus-visible, .pick:focus-within { outline: 3px solid #fff; outline-offset: 2px; }
-  #msg { margin: 0; max-width: 560px; text-align: center; }
+  #msg { margin: 12px auto 28px; max-width: 560px; text-align: center; }
 </style>
 </head>
 <body>
@@ -33,17 +32,141 @@
   <video id="video" playsinline muted></video>
   <div id="overlay"></div>
   <div id="ui"><!-- custom camera UI goes here -->
-    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
-  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
-   <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
-   <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+    <p class="copy">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+    <p class="copy">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>
+    <p class="copy">Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur.</p>
+    <p class="copy">At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa qui officia deserunt mollitia animi, id est laborum et dolorum fuga.</p>
+    <p class="copy">Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat facere possimus, omnis voluptas assumenda est, omnis dolor repellendus.</p>
+    <p class="copy">Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saepe eveniet ut et voluptates repudiandae sint et molestiae non recusandae. Itaque earum rerum hic tenetur a sapiente delectus, ut aut reiciendis voluptatibus maiores alias consequatur aut perferendis doloribus asperiores repellat.</p>
+    <div class="row">
+      <button id="start" class="main">Turn on camera</button>
+      <button id="record" class="main" hidden>Record</button>
+      <button id="flip" hidden>Flip camera</button>
+      <button id="stop" class="main" hidden>Stop</button>
+      <button id="save" class="main" hidden>Save video</button>
+      <button id="again" hidden>Record again</button>
+      <label id="pick" class="pick" hidden>Use the camera app
+        <input id="file" type="file" accept="video/*" capture="user" style="position:absolute;opacity:0;width:1px;height:1px">
+      </label>
+    </div>
+    <p id="msg" role="status">Your video stays on this device.</p>
+    <p class="copy">DETUF3</p>
   </div>
   <span id="time" hidden>0:00</span>
 </div>
-<div class="row">
-  <button id="start" class="main">Turn on camera</button>
-  <button id="record" class="main" hidden>Record</button>
-  <button id="flip" hidden>Flip camera</button>
-  <button id="stop" class="main" hidden>Stop</button>
-  <button id="save" class="main" hidden>Save video</button>
-  <button id="again" hidden>Record again</button>
+
+<script>
+const $ = id => document.getElementById(id);
+const video = $('video');
+let stream, recorder, blob, url, timer, facing = 'user';
+
+function show(...ids) {
+  for (const id of ['start', 'record', 'flip', 'stop', 'save', 'again', 'pick']) $(id).hidden = !ids.includes(id);
+}
+function say(text) { $('msg').textContent = text; }
+function closeCamera() {
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  stream = null;
+}
+
+async function openCamera() {
+  closeCamera();
+  if (url) URL.revokeObjectURL(url);
+  url = blob = null;
+  document.body.classList.remove('review');
+  show('start');
+  $('msg').scrollIntoView({ block: 'center' });
+  show();
+  say('Waiting for camera permission…');
+  try {
+    if (!navigator.mediaDevices || !window.MediaRecorder) throw new Error('unsupported');
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: facing, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: true
+    });
+    video.controls = false;
+    video.muted = true;
+    video.removeAttribute('src');
+    video.srcObject = stream;
+    video.classList.toggle('mirror', facing === 'user');
+    await video.play();
+    show('record', 'flip');
+    say('Ready.');
+  } catch (e) {
+    closeCamera();
+    show('start', 'pick');
+    say(e.name === 'NotAllowedError' ? 'Camera or microphone access was blocked. Allow it in your browser settings, then try again.'
+      : e.name === 'NotFoundError' ? 'No camera and microphone were found.'
+      : !window.isSecureContext || e.message === 'unsupported' ? 'The browser will not allow live recording here. The page needs to be opened from an https address.'
+      : 'Could not open the camera: ' + e.message);
+  }
+}
+
+function startRecording() {
+  const type = ['video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'].find(t => MediaRecorder.isTypeSupported(t));
+  const chunks = [];
+  try {
+    recorder = new MediaRecorder(stream, type ? { mimeType: type } : {});
+    recorder.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+    recorder.onstop = () => {
+      clearInterval(timer);
+      $('time').hidden = true;
+      closeCamera();
+      review(new Blob(chunks, { type: recorder.mimeType || type }));
+    };
+    recorder.start(1000);
+  } catch (e) { say('Could not start recording: ' + e.message); return; }
+  const began = Date.now();
+  $('time').textContent = '0:00';
+  $('time').hidden = false;
+  timer = setInterval(() => {
+    const s = Math.floor((Date.now() - began) / 1000);
+    $('time').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  }, 250);
+  show('stop');
+  say('Recording…');
+}
+
+function review(b) {
+  if (url) URL.revokeObjectURL(url);
+  blob = b;
+  url = URL.createObjectURL(b);
+  document.body.classList.add('review');
+  video.srcObject = null;
+  video.classList.remove('mirror');
+  video.src = url;
+  video.muted = false;
+  video.controls = true;
+  show('save', 'again');
+  say('Play it back, then save it or record again.');
+}
+
+async function save() {
+  const type = (blob.type || 'video/mp4').split(';')[0];
+  const ext = type.includes('webm') ? 'webm' : type.includes('quicktime') ? 'mov' : 'mp4';
+  const d = new Date(), p = n => String(n).padStart(2, '0');
+  const name = `video-${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}.${ext}`;
+  const file = new File([blob], name, { type });
+  // On phones, the share sheet includes "Save Video". Computers download the file.
+  if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file] }); return; }
+    catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  say('Download started: ' + name);
+}
+
+$('start').onclick = openCamera;
+$('again').onclick = openCamera;
+$('record').onclick = startRecording;
+$('stop').onclick = () => { if (recorder.state !== 'inactive') recorder.stop(); };
+$('flip').onclick = () => { facing = facing === 'user' ? 'environment' : 'user'; openCamera(); };
+$('save').onclick = save;
+$('file').onchange = e => { if (e.target.files[0]) review(e.target.files[0]); e.target.value = ''; };
+</script>
+</body>
+</html>
